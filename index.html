@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <!-- shown in dark mode — click to go light -->
+      <svg class="icon icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- shown in light mode — click to go dark -->
+      <svg class="icon icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+
+    <div class="app">
+
+      <!-- setup screen -->
+      <section class="screen screen--setup" id="setup" aria-label="Game setup">
+
+        <header class="setup__header">
+          <div class="logo" aria-hidden="true">
+            <span class="logo__x">X</span>
+            <span class="logo__slash">/</span>
+            <span class="logo__o">O</span>
+          </div>
+          <h1 class="setup__title">Tic Tac Toe</h1>
+          <p class="setup__subtitle">Two players. One board. No mercy.</p>
+        </header>
+
+        <div class="setup__form">
+          <div class="field-group">
+
+            <div class="field">
+              <label class="field__label" for="player-x-name">
+                <span class="field__marker field__marker--x" aria-hidden="true">X</span>
+                Player X
+              </label>
+              <input
+                class="field__input"
+                type="text"
+                id="player-x-name"
+                placeholder="Enter name"
+                maxlength="20"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group__vs" aria-hidden="true">vs</div>
+
+            <div class="field">
+              <label class="field__label" for="player-o-name">
+                <span class="field__marker field__marker--o" aria-hidden="true">O</span>
+                Player O
+              </label>
+              <input
+                class="field__input"
+                type="text"
+                id="player-o-name"
+                placeholder="Enter name"
+                maxlength="20"
+                autocomplete="off"
+              />
+            </div>
+
+          </div>
+
+          <button class="btn btn--primary" type="button" id="start-btn">
+            Start Game
+          </button>
+        </div>
+
+      </section>
+
+      <!-- game screen — hidden until start -->
+      <section class="screen screen--game hidden" id="game" aria-label="Game">
+
+        <div class="scoreboard" aria-label="Score tracker">
+
+          <div class="score-card score-card--x" id="score-card-x">
+            <span class="score-card__marker" aria-hidden="true">X</span>
+            <span class="score-card__name" id="score-x-name">Player X</span>
+            <span class="score-card__value" id="score-x-value">0</span>
+          </div>
+
+          <div class="scoreboard__divider" aria-hidden="true">
+            <span class="scoreboard__label">Score</span>
+          </div>
+
+          <div class="score-card score-card--o" id="score-card-o">
+            <span class="score-card__marker" aria-hidden="true">O</span>
+            <span class="score-card__name" id="score-o-name">Player O</span>
+            <span class="score-card__value" id="score-o-value">0</span>
+          </div>
+
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite">
+          &mdash;&mdash;&mdash;
+        </p>
+
+        <!-- data-index 0–8, left to right, top to bottom -->
+        <div class="board" id="board" role="grid" aria-label="Game board">
+          <button class="cell" data-index="0" aria-label="Top left"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="1" aria-label="Top center"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="2" aria-label="Top right"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="3" aria-label="Middle left"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="4" aria-label="Center"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="5" aria-label="Middle right"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="6" aria-label="Bottom left"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="7" aria-label="Bottom center"><span class="cell-mark" aria-hidden="true"></span></button>
+          <button class="cell" data-index="8" aria-label="Bottom right"><span class="cell-mark" aria-hidden="true"></span></button>
+        </div>
+
+        <div class="game__actions">
+          <button class="btn btn--secondary" type="button" id="restart-btn">New Round</button>
+          <button class="btn btn--ghost" type="button" id="new-game-btn">Change Players</button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
