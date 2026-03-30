@@ -2,6 +2,10 @@
 
 A browser-based Tic Tac Toe game built as part of [The Odin Project](https://www.theodinproject.com/) JavaScript curriculum.
 
+**[Live Demo →](https://mahmoud-badi.github.io/Tic-Tac-Toe/)**
+
+![Tic Tac Toe screenshot](tic-tac-toe-ss.png)
+
 ## About
 
 This project focuses on applying the **factory function** and **module pattern (IIFE)** to keep code organized and avoid polluting the global scope. Each concern lives in its own module with a clear responsibility.
@@ -28,7 +32,7 @@ The key rule: **DisplayController is the only module that touches the DOM.** The
 
 ## Stack
 
-- Vanilla HTML, CSS, JavaScript — no libraries or frameworks
+- Vanilla HTML, CSS, and JavaScript. no libraries or frameworks
 
 ## How to Run
 
